@@ -1,0 +1,4 @@
+---
+workers: 2
+log_level: debug
+domain: dev.example.com

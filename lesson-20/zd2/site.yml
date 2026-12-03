@@ -1,0 +1,9 @@
+---
+- name: Generate configuration
+  hosts: all
+
+  tasks:
+    - name: Generate configuration file
+      ansible.builtin.template:
+        src: templates/site.conf.j2
+        dest: "/tmp/{{ inventory_hostname }}.conf"
