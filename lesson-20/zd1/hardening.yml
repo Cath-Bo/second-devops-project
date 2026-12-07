@@ -25,39 +25,41 @@
     - name: Add public SSH key
       ansible.posix.authorized_key:
         user: admin1
-        key: "{{ lookup('file', '/home/kitten/.ssh/id_ed25519_kitten.pub') }}"
+        key: "{{ lookup('file', 'admin1.pub') }}"
         state: present
 
-#    - name: Disable root SSH login
-#      ansible.builtin.lineinfile:
-#       path: /etc/ssh/sshd_config
-#      regexp: '^#?PermitRootLogin'
-#        line: PermitRootLogin no
-#        validate: 'sshd -t -f %s'
-#      notify: Reload SSH
+    - name: Disable root SSH login
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PermitRootLogin'
+        line: PermitRootLogin no
+        validate: 'sshd -t -f %s'
+      notify: Reload SSH
 
-#    - name: Disable SSH password authentication
-#     ansible.builtin.lineinfile:
-#        path: /etc/ssh/sshd_config
-#        regexp: '^#?PasswordAuthentication'
-#       line: PasswordAuthentication no
-#       validate: 'sshd -t -f %s'
-#     notify: Reload SSH
+    - name: Disable SSH password authentication
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?PasswordAuthentication'
+        line: PasswordAuthentication no
+# line: PasswordAuthentication no
+        validate: 'sshd -t -f %s'
+      notify: Reload SSH
 
-#   - name: Set MaxAuthTries
-#     ansible.builtin.lineinfile:
-#       path: /etc/ssh/sshd_config
-#       regexp: '^#?MaxAuthTries'
-#       line: MaxAuthTries 3
-#       validate: 'sshd -t -f %s'
-#     notify: Reload SSH
+    - name: Set MaxAuthTries
+      ansible.builtin.lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^#?MaxAuthTries'
+        line: MaxAuthTries 3
+        validate: 'sshd -t -f %s'
+      notify: Reload SSH
 
     - name: Enable automatic security updates
       ansible.builtin.copy:
         dest: /etc/apt/apt.conf.d/20auto-upgrades
-        content:
+        content: |
+          APT::Periodic::Update-Package-Lists "1";
           APT::Periodic::Unattended-Upgrade "1";
-
+        mode: '0644'
   handlers:
     - name: Reload SSH
       ansible.builtin.service:
