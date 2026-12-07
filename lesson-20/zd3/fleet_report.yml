@@ -1,0 +1,12 @@
+---
+- name: Generate fleet report
+  hosts: all
+  gather_facts: true
+
+  tasks:
+    - name: Create fleet report
+      ansible.builtin.template:
+        src: templates/fleet_report.md.j2
+        dest: fleet-report.md
+      delegate_to: localhost
+      run_once: true

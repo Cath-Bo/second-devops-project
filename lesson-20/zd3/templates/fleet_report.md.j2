@@ -1,0 +1,6 @@
+| Hostname | IP Address | Distribution | Version | CPU Cores | Memory (MB) | Groups |
+|---|---|---|---|---|---|---|
+{% for host in groups['all'] -%}
+{% set facts = hostvars[host]['ansible_facts'] -%}
+| {{ facts['hostname'] }} | {{ facts['default_ipv4']['address'] }} | {{ facts['distribution'] }} | {{ facts['distribution_version'] }} | {{ facts['processor_vcpus'] }} | {{ facts['memtotal_mb'] }} | {{ hostvars[host]['group_names'] | join(', ') }} |
+{% endfor %}

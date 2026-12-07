@@ -1,0 +1,65 @@
+---
+- name: System hardening
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.apt:
+        name:
+          - unattended-upgrades
+        state: present
+
+    - name: Set timezone
+      community.general.timezone:
+        name: Europe/Warsaw
+
+    - name: Create administrative user
+      ansible.builtin.user:
+        name: admin1
+        groups: sudo
+        append: true
+        shell: /bin/bash
+        create_home: true
+
+    - name: Add public SSH key
+      ansible.posix.authorized_key:
+        user: admin1
+        key: "{{ lookup('file', '/home/kitten/.ssh/id_ed25519_kitten.pub') }}"
+        state: present
+
+#    - name: Disable root SSH login
+#      ansible.builtin.lineinfile:
+#       path: /etc/ssh/sshd_config
+#      regexp: '^#?PermitRootLogin'
+#        line: PermitRootLogin no
+#        validate: 'sshd -t -f %s'
+#      notify: Reload SSH
+
+#    - name: Disable SSH password authentication
+#     ansible.builtin.lineinfile:
+#        path: /etc/ssh/sshd_config
+#        regexp: '^#?PasswordAuthentication'
+#       line: PasswordAuthentication no
+#       validate: 'sshd -t -f %s'
+#     notify: Reload SSH
+
+#   - name: Set MaxAuthTries
+#     ansible.builtin.lineinfile:
+#       path: /etc/ssh/sshd_config
+#       regexp: '^#?MaxAuthTries'
+#       line: MaxAuthTries 3
+#       validate: 'sshd -t -f %s'
+#     notify: Reload SSH
+
+    - name: Enable automatic security updates
+      ansible.builtin.copy:
+        dest: /etc/apt/apt.conf.d/20auto-upgrades
+        content:
+          APT::Periodic::Unattended-Upgrade "1";
+
+  handlers:
+    - name: Reload SSH
+      ansible.builtin.service:
+        name: ssh
+        state: reloaded
