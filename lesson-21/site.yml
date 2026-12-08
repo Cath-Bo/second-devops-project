@@ -1,0 +1,10 @@
+---
+- name: Test Nginx role
+  hosts: webservers
+  become: true
+  roles:
+    - nginx
+  vars:
+    nginx_vhosts:
+      - server_name: example.com
+        root: /var/www/example
