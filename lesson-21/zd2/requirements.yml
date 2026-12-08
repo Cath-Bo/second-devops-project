@@ -1,0 +1,16 @@
+---
+roles:
+  - name: nginx
+    src: git@github.com:Cath-Bo/some-devops-project-ansible-role-nginx.git
+    scm: git
+    version: v1.0.0
+
+collections:
+  - name: community.general
+    version: "11.2.1"
+
+  - name: ansible.posix
+    version: "2.1.0"
+
+  - name: community.postgresql
+    version: "4.1.0"

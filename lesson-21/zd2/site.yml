@@ -1,0 +1,11 @@
+---
+- name: Test Nginx role after dependency installation
+  hosts: localhost
+  become: true
+  connection: local
+  roles:
+    - nginx
+  vars:
+    nginx_vhosts:
+      - server_name: example.com
+        root: /var/www/example
