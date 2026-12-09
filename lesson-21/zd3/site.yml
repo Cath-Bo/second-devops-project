@@ -5,4 +5,6 @@
   roles:
     - some-devops-project-ansible-role-nginx
   vars:
-    nginx_package: ""
+    nginx_vhosts:
+    - server_name: example.com
+      root: /var/www/example
