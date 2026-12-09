@@ -1,0 +1,30 @@
+
+---
+- name: Sprawdź system operacyjny
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == "Debian"
+      - ansible_distribution_major_version == "13"
+    fail_msg: "Wymagany jest Debian 13."
+
+- name: Sprawdź zmienne roli
+  ansible.builtin.assert:
+    that:
+      - nginx_package is defined
+      - nginx_package is string
+      - nginx_package | length > 0
+      - nginx_vhosts is defined
+      - nginx_vhosts is sequence
+      - nginx_vhosts | length > 0
+      - nginx_vhosts is not string
+    fail_msg: "Ustaw nginx_package jako nazwę pakietu i nginx_vhosts jako listę hostów."
+
+- name: Sprawdź hosty wirtualne
+  ansible.builtin.assert:
+    that:
+      - item.server_name is defined
+      - item.server_name is match('^[A-Za-z0-9.-]+$')
+      - item.root is defined
+      - item.root is match('^/')
+    fail_msg: "Popraw server_name i root. Nazwa serwera musi mieć format domeny, a root musi być ścieżką bezwzględną."
+  loop: "{{ nginx_vhosts }}"

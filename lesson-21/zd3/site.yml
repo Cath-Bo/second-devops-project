@@ -1,0 +1,8 @@
+---
+- name: Test Nginx role
+  hosts: localhost
+  become: true
+  roles:
+    - some-devops-project-ansible-role-nginx
+  vars:
+    nginx_package: ""

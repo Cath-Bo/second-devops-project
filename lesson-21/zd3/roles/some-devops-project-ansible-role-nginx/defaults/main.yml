@@ -1,0 +1,6 @@
+---
+# Name of the Nginx package
+nginx_package: nginx
+
+# List of virtual hosts to configure
+nginx_vhosts: []
