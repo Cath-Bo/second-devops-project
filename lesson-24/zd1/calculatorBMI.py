@@ -9,7 +9,7 @@ def bmi_category(bmi):
         return "overweight"
     else:
         return "obesity"
-
+"""
 try:
     weight = float(input("Enter your weight in kg: "))
     height = float(input("Enter your height in cm: ")) / 100
@@ -23,7 +23,13 @@ else:
         print(f"Your BMI is {bmi}")
 
         print(bmi_category(bmi))
-
+"""
 print(bmi_category(18.5))
 print(bmi_category(25.0))
-print(bmi_category(00.0))
+print(bmi_category(30.0))
+"""
+test_values = [17, 18.5, 22, 25, 27, 30, 35]
+
+for bmi in test_values:
+    print(bmi, bmi_category(bmi))
+"""
