@@ -21,8 +21,8 @@ def statistics(numbers):
 
 
 try:
-    minimum, maximum, total, average, median = statistics([3, 1, 4, 1, 5, 9, 2])
-
+#    minimum, maximum, total, average, median = statistics([3, 1, 4, 1, 5, 9, 2])
+    minimum, maximum, total, average, median = statistics([])
     print(f"{'Minimum':<12}{minimum:>10.2f}")
     print(f"{'Maximum':<12}{maximum:>10.2f}")
     print(f"{'Sum':<12}{total:>10.2f}")
