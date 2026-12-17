@@ -24,12 +24,14 @@ else:
 
         print(bmi_category(bmi))
 """
+"""
 print(bmi_category(18.5))
 print(bmi_category(25.0))
 print(bmi_category(30.0))
 """
-test_values = [17, 18.5, 22, 25, 27, 30, 35]
 
-for bmi in test_values:
+bmi_test_values = [17, 18.5, 22, 25, 27, 30, 35]
+
+for bmi in bmi_test_values:
     print(bmi, bmi_category(bmi))
-"""
+
