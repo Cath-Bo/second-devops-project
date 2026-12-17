@@ -23,3 +23,7 @@ else:
         print(f"Your BMI is {bmi}")
 
         print(bmi_category(bmi))
+
+print(bmi_category(18.5))
+print(bmi_category(25.0))
+print(bmi_category(00.0))
